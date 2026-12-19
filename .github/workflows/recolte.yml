@@ -1,0 +1,36 @@
+name: Recolte
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 */3 * * *"   # secours si la recolte s'est arretee
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency: recolte         # une seule recolte a la fois
+
+jobs:
+  recolte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      TZ: Europe/Paris
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python recolte.py
+      - name: Lancer la suite
+        run: |
+          if [ "$(date +%Y%m%d)" -lt 20270105 ]; then
+            gh workflow run recolte.yml --ref "$GITHUB_REF_NAME"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
