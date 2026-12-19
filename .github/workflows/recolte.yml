@@ -9,7 +9,7 @@ permissions:
   contents: write
   actions: write
 
-concurrency: recolte         # une seule recolte a la fois
+concurrency: recolte   # une seule a la fois
 
 jobs:
   recolte:

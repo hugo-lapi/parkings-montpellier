@@ -32,7 +32,7 @@ def relever(nom, type_lieu, libre, total):
 
 def envoyer():
     os.system("git add donnees")
-    os.system("git commit -q -m 'releve " + time.strftime("%d/%m %H:%M") + "'")
+    os.system("git commit -q -m 'maj donnees'")
     os.system("git pull -q --rebase && git push -q")
 
 
